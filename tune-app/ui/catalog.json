@@ -1,0 +1,879 @@
+{
+ "format": 1,
+ "needs": "0.9.4",
+ "serial": 1798454819,
+ "groups": [
+  {
+   "id": "browser",
+   "name": "Браузер",
+   "icon": "E774",
+   "lead": "Microsoft Edge уже стоит. Можно добавить другой."
+  },
+  {
+   "id": "talk",
+   "name": "Общение",
+   "icon": "E8BD",
+   "lead": "Переписка, звонки и почта."
+  },
+  {
+   "id": "papers",
+   "name": "Документы",
+   "icon": "E8A5",
+   "lead": "PDF уже открывает «Чтение PDF». Здесь то, в чём пишут."
+  },
+  {
+   "id": "media",
+   "name": "Фото, видео, музыка",
+   "icon": "E8B2",
+   "lead": "«Фото» и «Музыка» уже стоят. Здесь то, чего им не хватает."
+  },
+  {
+   "id": "art",
+   "name": "Творчество",
+   "icon": "E790",
+   "lead": "Рисование, обработка фото, вёрстка, монтаж видео и звука."
+  },
+  {
+   "id": "cloud",
+   "name": "Облако",
+   "icon": "E753",
+   "lead": "Подключённое облако видно в «Файлах» как ещё один диск. Файлы скачиваются, только когда их открывают."
+  },
+  {
+   "id": "games",
+   "name": "Игры",
+   "icon": "E7FC",
+   "lead": "Магазины с играми."
+  },
+  {
+   "id": "safe",
+   "name": "Пароли",
+   "icon": "E72E",
+   "lead": "Защитник Windows уже работает, другой антивирус не нужен."
+  }
+ ],
+ "packages": [
+  {
+   "id": "krita",
+   "group": "art",
+   "name": "Krita",
+   "what": "Цифровая живопись и рисунок",
+   "about": [
+    "Больше сотни кистей, поддержка графических планшетов и нажима пера, слои, маски, перспектива и помощники для ровных линий.",
+    "Умеет покадровую анимацию, открывает и сохраняет PSD."
+   ],
+   "author": "Krita Foundation",
+   "license": "GPL-3.0",
+   "site": "https://krita.org/",
+   "start": [
+    "Кисти открываются на панели справа, быстрый выбор вызывается правой кнопкой мыши"
+   ],
+   "source": {
+    "winget": "KDE.Krita"
+   },
+   "open": "Krita",
+   "icon": "14ec801db72f38ea092c822b336d0e7095ca911b75bf0c8d9aef00805c7e2e69",
+   "shots": [
+    "784b6bf8be4520df1e00e358c2a5835b6355704594bfffea2cd1dcc7d344e4a9",
+    "c1fa09ea827fe0371c4267d8a2f318434df9b4b97d9b693d60c382b4b0c675bf",
+    "c1bf4a3659136f34200f005451170e8d680bc09cca8229cddf1975696cbf20be"
+   ]
+  },
+  {
+   "id": "photocraft",
+   "group": "art",
+   "name": "PhotoCraft",
+   "what": "Редактор изображений в духе Photoshop",
+   "about": [
+    "Слои, маски, корректирующие слои, стили слоя, текст, кисти и фильтры. Меню, панели и сочетания клавиш расположены как в Photoshop.",
+    "Открывает и сохраняет PSD вместе со слоями.",
+    "Программа молодая и быстро меняется, часть возможностей ещё в работе."
+   ],
+   "author": "ArtCraft",
+   "license": "Apache-2.0",
+   "site": "https://github.com/storytold/photocraft",
+   "start": [
+    "Откройте картинку или PSD через меню File или перетащите в окно"
+   ],
+   "source": {
+    "winget": "ArtCraft.PhotoCraft"
+   },
+   "open": "PhotoCraft",
+   "icon": "8491fcb945f5b981e6ffb05dd6064979623e9d28f3444e9b7f47610a76c13ccd",
+   "shots": [
+    "53e11a5f27290d4df40e057b56cd9943bd95b06cac7da782ee113caabf79d5ba",
+    "9c2323b61cf9df59a920b1900ba1727d3af420198477151e72afd39947cf1f75",
+    "fc849a6d9ce3742c1ab5cd4f7303a016c4f10984440b28250b2d70aac28321b4"
+   ]
+  },
+  {
+   "id": "gimp",
+   "group": "art",
+   "name": "GIMP",
+   "what": "Большой редактор изображений",
+   "about": [
+    "Редактор для фотографий и рисунков: слои, маски, кисти, цветокоррекция, фильтры. Открывает JPG, PNG, PSD, RAW и десятки других форматов.",
+    "Возможности расширяются дополнениями и скриптами."
+   ],
+   "author": "The GIMP Team",
+   "license": "GPL-3.0",
+   "site": "https://www.gimp.org/",
+   "start": [
+    "Свои рисунки он хранит в .xcf, а для .jpg и .png есть «Экспортировать как»"
+   ],
+   "source": {
+    "winget": "GIMP.GIMP.3"
+   },
+   "open": "GIMP",
+   "icon": "b05125dbaf28f3ee7505aa0ff6afb794d021d6b43c21c6420f6a7a0704270dc7",
+   "shots": [
+    "06184db3bb7db3eff658ae5e6f56ea4903bf66f40d3ca00f147cf21c6fe996e1",
+    "a3387b10a05c8836e6668dc528c1fec86866daef721c405096129b11c55884f1"
+   ]
+  },
+  {
+   "id": "inkscape",
+   "group": "art",
+   "name": "Inkscape",
+   "what": "Векторный редактор",
+   "about": [
+    "Логотипы, значки, схемы и иллюстрации, которые не теряют чёткость при любом размере: кривые, контуры, текст по кривой, градиенты.",
+    "Рабочий формат SVG, открывает PDF, EPS и AI."
+   ],
+   "author": "Inkscape Project",
+   "license": "GPL-3.0",
+   "site": "https://inkscape.org/",
+   "start": [
+    "Для картинки в .png выберите «Файл», «Экспортировать»"
+   ],
+   "source": {
+    "winget": "Inkscape.Inkscape"
+   },
+   "open": "Inkscape",
+   "icon": "f150970e05c57f208a0bfa783ef697b61373c3195d26634304ede94552dd5ff3",
+   "shots": [
+    "5513f24eadbcac042306de4d5b4d084adbe0ea7a910e65a25256b6d9cd4c6dd6",
+    "5abc7f011b300ae462df6a1ec469a53a6ef01c873bd74b052d8c4e10c0b939c0",
+    "2850d527c0accb9675224e075cbda735cd10de489232decce78b1804eed8617e"
+   ]
+  },
+  {
+   "id": "kdenlive",
+   "group": "art",
+   "name": "Kdenlive",
+   "what": "Монтаж видео",
+   "about": [
+    "Много дорожек видео и звука, переходы, эффекты, титры, цветокоррекция и субтитры. Понимает почти все форматы видео.",
+    "Для тяжёлых роликов делает лёгкие копии, чтобы монтаж шёл плавно."
+   ],
+   "author": "KDE",
+   "license": "GPL-3.0",
+   "site": "https://kdenlive.org/",
+   "start": [
+    "Перетащите видео в корзину проекта, а оттуда на дорожку",
+    "Готовый ролик делает кнопка «Сборка»"
+   ],
+   "source": {
+    "winget": "KDE.Kdenlive"
+   },
+   "open": "Kdenlive",
+   "icon": "4be8664d810a86ac035582d34391d6711fdbcb906e43ba2037da07c6cd7a52e6",
+   "shots": [
+    "3f7cfc4fe4635338a0de69d7a6046ba83c8a9c05aa1ed0625e878ee8f539742f",
+    "102d262b3fb935fa2d0d8c624441ee21be448a308818d0032d4a7c97eb6fc040",
+    "d285d7042febed2996ac62ed51bacc4ad189b88d9def3a7e779427ba6b343b88"
+   ]
+  },
+  {
+   "id": "audacity",
+   "group": "art",
+   "name": "Audacity",
+   "what": "Запись и обработка звука",
+   "about": [
+    "Записывает микрофон и звук компьютера, режет и склеивает, убирает шум, выравнивает громкость, накладывает эффекты.",
+    "Работает с MP3, WAV, FLAC и OGG, поддерживает плагины VST3."
+   ],
+   "author": "Audacity Team",
+   "license": "GPL-3.0",
+   "site": "https://www.audacityteam.org/",
+   "start": [
+    "Проект хранится в формате Audacity, а для .mp3 есть «Экспорт аудио»"
+   ],
+   "source": {
+    "winget": "Audacity.Audacity"
+   },
+   "open": "Audacity",
+   "icon": "a00511cb07ef66c4087c2d9aa77a69d34611a6141f7c14f3420fd12949f54501"
+  },
+  {
+   "id": "lightcraft",
+   "group": "art",
+   "name": "LightCraft",
+   "what": "Фотоархив и проявка RAW в духе Lightroom",
+   "about": [
+    "Хранит снимки в одной библиотеке и обрабатывает их, не меняя исходные файлы: свет, цвет, кривые, маски, пресеты, сравнение «до и после».",
+    "Программа молодая и быстро меняется, часть возможностей ещё в работе."
+   ],
+   "author": "ArtCraft",
+   "license": "Apache-2.0",
+   "site": "https://github.com/storytold/lightcraft",
+   "start": [
+    "Добавьте папку со снимками и откройте любой из них в режиме Edit"
+   ],
+   "source": {
+    "winget": "ArtCraft.LightCraft"
+   },
+   "open": "LightCraft",
+   "icon": "52de604bbf18430f8a164496c44f91bd511dbcd95cc0bd867ed37a7c28c1c3ed",
+   "shots": [
+    "6da0ef4d853eebe24f06e364a7bf34918d8f1b9bc9ac87d48dfbcf8d56444a45",
+    "10e786222468bd922d86820d773a470c6147e796f0d5d78dd4f1b5a7279882c9",
+    "440948b89fa083a5e3852b19e56646906d6b44ef364d6b7a31f7c8494d8f1670"
+   ]
+  },
+  {
+   "id": "vectorcraft",
+   "group": "art",
+   "name": "VectorCraft",
+   "what": "Векторная графика в духе Illustrator",
+   "about": [
+    "Логотипы, плакаты, схемы и иллюстрации: перо, кривые Безье, обтравочные маски, градиентные сетки, переходы и несколько монтажных областей.",
+    "Программа молодая и быстро меняется, часть возможностей ещё в работе."
+   ],
+   "author": "ArtCraft",
+   "license": "Apache-2.0",
+   "site": "https://github.com/storytold/vectorcraft",
+   "start": [
+    "Создайте документ и выберите размер листа"
+   ],
+   "source": {
+    "winget": "ArtCraft.VectorCraft"
+   },
+   "open": "VectorCraft",
+   "icon": "cb6a87d9b90e6fd97b11a28935727cc6273414b9f6a86f4216ee0adf7d8b7d2f",
+   "shots": [
+    "c0e3a20eddcbb0df633e64da860116c5d5b0e5d7981c8034fd7f2312def46cff",
+    "24d6bea2463845d289d1b84e7b3dac24d2f5d0e1deb435bf55fcbd27dfc4d80b",
+    "f90d24a7c3ff41e60dac618ecbb59c1a205907af1a35056abd553905bef9dde3"
+   ]
+  },
+  {
+   "id": "filmcraft",
+   "group": "art",
+   "name": "FilmCraft",
+   "what": "Монтаж видео в духе Premiere",
+   "about": [
+    "Монтажный стол с дорожками видео и звука: обрезка, склейка, переходы, титры, цвет и вывод готового ролика.",
+    "Программа молодая и быстро меняется, часть возможностей ещё в работе."
+   ],
+   "author": "ArtCraft",
+   "license": "Apache-2.0",
+   "site": "https://github.com/storytold/filmcraft",
+   "start": [
+    "Добавьте видео в проект и перетащите его на дорожку"
+   ],
+   "source": {
+    "winget": "ArtCraft.FilmCraft"
+   },
+   "open": "FilmCraft",
+   "icon": "2e795e2b1fffab53dd20f2e23bced12b66e8074341dfcc9a1d7890286f6a7844",
+   "shots": [
+    "4ea4a859f76b496971573a5b164c8c29eec22d0d451eadb093699c5279918365",
+    "9a85772c930a15266c1f4358a6e478e59f7602a5371f398a3a997cc63bb4dfc0",
+    "1f56b245ac0e0d1b8040079c79222730b97c2be182de48fb32d6dc2877f211ad"
+   ]
+  },
+  {
+   "id": "bitwarden",
+   "group": "safe",
+   "name": "Bitwarden",
+   "what": "Хранит пароли и подставляет их",
+   "about": [
+    "Менеджер паролей с открытым кодом. Держит логины, карты и заметки в зашифрованном хранилище и подставляет их на сайтах и в программах.",
+    "Хранилище синхронизируется между компьютером, телефоном и браузером. Есть генератор паролей, ключи доступа и вход по отпечатку."
+   ],
+   "author": "Bitwarden Inc.",
+   "license": "GPL-3.0",
+   "site": "https://bitwarden.com/",
+   "start": [
+    "Создайте аккаунт и придумайте один длинный пароль. Восстановить его нельзя",
+    "Поставьте его расширение в браузер"
+   ],
+   "source": {
+    "winget": "Bitwarden.Bitwarden"
+   },
+   "open": "Bitwarden",
+   "icon": "ab96aa36c6dac2e847d27f7e9ec0428d4b03beb00058ae6a3417ab90baf35942",
+   "shots": [
+    "91a2411aaab89f60a1eed5c36800f8ca017c539dedad5eb7841a82f2e7200d20",
+    "136a7921f40843b5e5035f26cd13354d69fc09ffdf8f5796ff852852e1ab62f2",
+    "27de8bac6854b288584aef0e9a7f51227776af79010122bc704ac846821cace6",
+    "3de65bf511e287626fb9b6c06d6af5f7330aa1b09816387f71e3421500f2e786"
+   ]
+  },
+  {
+   "id": "chrome",
+   "group": "browser",
+   "name": "Google Chrome",
+   "what": "Браузер Google",
+   "about": [
+    "Быстрый браузер с самым большим магазином расширений. Закладки, пароли и история синхронизируются через аккаунт Google.",
+    "Умеет переводить страницы, открывать PDF и предупреждает об опасных сайтах."
+   ],
+   "author": "Google",
+   "license": "free",
+   "site": "https://www.google.com/chrome/",
+   "start": [
+    "Чтобы ссылки открывались в нём, нажмите «Сделать основным»",
+    "Войдите в аккаунт, и закладки с паролями появятся сами"
+   ],
+   "source": {
+    "winget": "Google.Chrome"
+   },
+   "open": "Google Chrome",
+   "after": "defaults",
+   "icon": "3e3b7961ad364d0e79227e01be6f60fc68fc32b95dbed6c8fbf4cd035f6f418f",
+   "shots": [
+    "9485e8dd3f25c68db649ecd32c8d7eb8ecaad56b28deeb4e86db908f00c8e9ec",
+    "3b906854a6dbbca85c18982022ae1d181e5374689d2f08ac47ef69702d02701b",
+    "d468d576d8fa2889131f5273c63ad9fbfb3f7e75198fd01a51eb01a418c2f6d1"
+   ]
+  },
+  {
+   "id": "designcraft",
+   "group": "art",
+   "name": "DesignCraft",
+   "what": "Вёрстка журналов и буклетов в духе InDesign",
+   "about": [
+    "Развороты, шаблоны страниц, связанные колонки, обтекание картинок текстом, стили и перенос слов.",
+    "Программа молодая и быстро меняется, часть возможностей ещё в работе."
+   ],
+   "author": "ArtCraft",
+   "license": "Apache-2.0",
+   "site": "https://github.com/storytold/designcraft",
+   "start": [
+    "Готовый пример журнала откроется через Help, Sample Document"
+   ],
+   "source": {
+    "winget": "ArtCraft.DesignCraft"
+   },
+   "open": "DesignCraft",
+   "icon": "d11c6651d40fcf742546c257af21af6d7b040340e6ead9d9d2eb32c65b2c26e2",
+   "shots": [
+    "5f45fea4f09337960841a6dd3ff875b4b239fc4f8c4b700f5498094bd1061385"
+   ]
+  },
+  {
+   "id": "discord",
+   "group": "talk",
+   "name": "Discord",
+   "what": "Голосовые комнаты, чаты и трансляции",
+   "about": [
+    "Общение в голосовых комнатах и чатах, которые собраны в серверы по интересам. Можно показывать экран, созваниваться с видео и смотреть трансляции друзей.",
+    "Работает поверх игр и показывает, кто сейчас говорит."
+   ],
+   "author": "Discord Inc.",
+   "license": "free",
+   "site": "https://discord.com/",
+   "start": [
+    "Войдите или создайте аккаунт",
+    "На слабом компьютере: «Расширенные», выключить автозапуск"
+   ],
+   "source": {
+    "winget": "Discord.Discord"
+   },
+   "open": "Discord",
+   "icon": "1f2803f220e4db37d527c4c69937bec9154941258c4172c6d705b73eba8dfa82",
+   "shots": [
+    "2e79382ce68af3c1fa1424f4c44ce34728ad70b8c8d4a747a17e84c533bfdaf4",
+    "d1c18f3ad93c76e7b34b6b3c22203dd6b5c5caadfb37f3dcf95caab9099f6403",
+    "061a5b2f047c22a46f288a9dfe96a008b4e3d20ea8742a4756c3a8ce4bc8209f",
+    "40cee25ee17cba4961596f60aa9c188b0db6492b6f0f4db55ae6a95d7061558f"
+   ]
+  },
+  {
+   "id": "dropbox",
+   "group": "cloud",
+   "name": "Dropbox",
+   "what": "Облачный диск Dropbox в «Файлах»",
+   "about": [
+    "Файлы из Dropbox открываются прямо в «Файлах», как на обычном диске. Отдельная программа не ставится, место на компьютере не занимается: файл скачивается, когда его открывают."
+   ],
+   "author": "Dropbox, Inc.",
+   "license": "service",
+   "site": "https://www.dropbox.com/",
+   "start": [
+    "Нажмите «Подключить»: откроется браузер",
+    "Войдите в свой аккаунт и разрешите доступ приложению rclone: через него «Файлы» работают с облаком",
+    "Диск появится в «Файлах» слева, в разделе «Облако и Linux»"
+   ],
+   "source": {
+    "cloud": "dropbox"
+   },
+   "icon": "2b89c4c1ee974588729ff0b5467c01d97bac893ded764405d03a7e39efc2e1a2"
+  },
+  {
+   "id": "effectcraft",
+   "group": "art",
+   "name": "EffectCraft",
+   "what": "Анимация и видеоэффекты в духе After Effects",
+   "about": [
+    "Композиции, слои, ключевые кадры, выражения, трёхмерные камеры и свет, больше 300 эффектов и очередь вывода.",
+    "Программа молодая и быстро меняется, часть возможностей ещё в работе."
+   ],
+   "author": "ArtCraft",
+   "license": "Apache-2.0",
+   "site": "https://github.com/storytold/effectcraft",
+   "start": [
+    "Создайте композицию и добавьте в неё слои"
+   ],
+   "source": {
+    "winget": "ArtCraft.EffectCraft"
+   },
+   "open": "EffectCraft",
+   "icon": "2269b303a1a05ddb99cbdb0b2efed0f8fd706b99b3a71d7daff645744d596e10",
+   "shots": [
+    "30b14ad918dc3f2ffcf813d526ad513061e841c3d48c8dc35d8cf8eeb432e654",
+    "d327401829f34bd2069ca7d31531db72776933619eba087a6fb68111813ebd54",
+    "3e534384d49b59ace4b84d4ec716991d35a43703f7925bf7e953900fceedb4a1"
+   ]
+  },
+  {
+   "id": "epic",
+   "group": "games",
+   "name": "Epic Games",
+   "what": "Магазин и библиотека игр",
+   "about": [
+    "Магазин игр от создателей Fortnite. Покупки, обновления и сохранения в одном месте.",
+    "Каждую неделю магазин раздаёт игры бесплатно, они остаются в библиотеке навсегда."
+   ],
+   "author": "Epic Games, Inc.",
+   "license": "free",
+   "site": "https://store.epicgames.com/",
+   "start": [
+    "Войдите или создайте аккаунт",
+    "Раздачи недели лежат в магазине внизу главной страницы"
+   ],
+   "source": {
+    "winget": "EpicGames.EpicGamesLauncher"
+   },
+   "open": "Epic Games Launcher",
+   "icon": "37af444696c7b89fc4bf8f04737acf1d687ec6a41c96c48ef74c951e15f01e2e",
+   "shots": [
+    "540c172051cbd7f25b6a3cb480827a7807f1f72d5d341c8c6c8f3051bcadb0e8",
+    "e8d05f4553f9184cc35cc8e4b332b934c33af2d5ea3916f74c3fe786a432cc5f",
+    "acf9b92cad1c9fa68cd3464df1b0d3a224f49857cc7a3edc8cc36f1745eca6ce"
+   ]
+  },
+  {
+   "id": "firefox",
+   "group": "browser",
+   "name": "Firefox",
+   "what": "Независимый браузер с защитой от слежки",
+   "about": [
+    "Браузер некоммерческой организации Mozilla на собственном движке. По умолчанию блокирует следящие скрипты и сторонние куки.",
+    "Есть расширения, перевод страниц без отправки в интернет, видео в отдельном окне и синхронизация между устройствами."
+   ],
+   "author": "Mozilla",
+   "license": "MPL-2.0",
+   "site": "https://www.mozilla.org/firefox/",
+   "start": [
+    "Чтобы ссылки открывались в нём, нажмите «Сделать основным»",
+    "Закладки из Edge переносятся в настройках: «Импорт данных браузера»"
+   ],
+   "source": {
+    "winget": "Mozilla.Firefox"
+   },
+   "open": "Firefox",
+   "after": "defaults",
+   "icon": "09cc27424ef3b2ef967fb88e76983b648572490015e8c0ae8ac443eb9918fb00",
+   "shots": [
+    "f1c6e718a99c13f5a00cdc5030087ad52c8f73d6d18ebbf386b1675652856887",
+    "c4618f431ff7f4f3d07d7dd69940a525c345a1ab0bf02a33986e2c9e483a450d",
+    "0a853eaa416d8cef8532721c58eb688c4ab65bbe50c61824fe61559e6c8f00b5",
+    "5e8bcd2087ad528392b79133cf7944c69fd33111d7fee7353cc40bc567d64caa"
+   ]
+  },
+  {
+   "id": "google-drive",
+   "group": "cloud",
+   "name": "Google Диск",
+   "what": "Облачный диск Google в «Файлах»",
+   "about": [
+    "Файлы из Google Диска открываются прямо в «Файлах», как на обычном диске. Отдельная программа не ставится, место на компьютере не занимается: файл скачивается, когда его открывают."
+   ],
+   "author": "Google",
+   "license": "service",
+   "site": "https://drive.google.com/",
+   "start": [
+    "Нажмите «Подключить»: откроется браузер",
+    "Войдите в свой аккаунт и разрешите доступ приложению rclone: через него «Файлы» работают с облаком",
+    "Диск появится в «Файлах» слева, в разделе «Облако и Linux»"
+   ],
+   "source": {
+    "cloud": "drive",
+    "options": {
+     "scope": "drive"
+    }
+   },
+   "icon": "4cc4545b54b5b25610b59786cf97fb2f253106c7a0b30131b45473ee9dc265b0"
+  },
+  {
+   "id": "libreoffice",
+   "group": "papers",
+   "name": "LibreOffice",
+   "what": "Тексты, таблицы и презентации",
+   "about": [
+    "Полный офисный пакет: текстовый редактор Writer, таблицы Calc, презентации Impress, рисунки Draw и базы данных Base.",
+    "Открывает и сохраняет файлы Word, Excel и PowerPoint. Работает без интернета и без аккаунта."
+   ],
+   "author": "The Document Foundation",
+   "license": "MPL-2.0",
+   "site": "https://www.libreoffice.org/",
+   "start": [
+    "Файлы Word и Excel открываются как обычно",
+    "Чтобы сохранять в формате Word: «Сохранить как», тип .docx"
+   ],
+   "source": {
+    "winget": "TheDocumentFoundation.LibreOffice"
+   },
+   "open": "LibreOffice",
+   "icon": "414430a12505f5eba9cca43011fe872ede863b1499b7862398adcc1109e61848"
+  },
+  {
+   "id": "obs",
+   "group": "media",
+   "name": "OBS Studio",
+   "what": "Запись экрана и трансляции",
+   "about": [
+    "Записывает экран, окна, игры и камеру, смешивает их в сцены и ведёт трансляции на Twitch, YouTube и другие площадки.",
+    "Есть звуковой микшер, переходы, фильтры и плагины. Умеет записывать силами видеокарты."
+   ],
+   "author": "OBS Project",
+   "license": "GPL-2.0",
+   "site": "https://obsproject.com/",
+   "start": [
+    "При первом запуске выберите «Оптимизировать для записи»",
+    "Добавьте источник «Захват экрана» и нажмите «Начать запись»"
+   ],
+   "source": {
+    "winget": "OBSProject.OBSStudio"
+   },
+   "open": "OBS Studio",
+   "icon": "00706d6ab5b191672ee9004ccdac7af5c21c401ba008e47b5d10c5f6e1658af8",
+   "shots": [
+    "10ec894b328d152657213517dbb53d5144bbae86925d83457d4ccc4dff918b09",
+    "0a86124fa88794b7a5683cb1b108e3e8afcf14b52de9bf453f1544f22f342b6a",
+    "8ed989be9cf10e6a67ebf7b9cd65c37034ec569b918989a3ab6467c69b04f8e5"
+   ]
+  },
+  {
+   "id": "obsidian",
+   "group": "papers",
+   "name": "Obsidian",
+   "what": "Заметки, связанные между собой",
+   "about": [
+    "Заметки в формате Markdown, которые ссылаются друг на друга и складываются в карту связей. Хранятся обычными файлами в вашей папке.",
+    "Есть доска для схем, темы и больше тысячи дополнений от сообщества."
+   ],
+   "author": "Dynalist Inc.",
+   "license": "free",
+   "site": "https://obsidian.md/",
+   "start": [
+    "При первом запуске выберите папку, где будут лежать заметки"
+   ],
+   "source": {
+    "winget": "Obsidian.Obsidian"
+   },
+   "open": "Obsidian",
+   "icon": "50f8151db2ded1ad79d396fc28d96c602414ddcdca1e41a0d8a5357d63d3a9af",
+   "shots": [
+    "eb47b63dacb7f54c0da932ddf18f2dac52e35704fc613c31cfccec0f4094aac8",
+    "56befc8d240a446e2b1a015beb7b889932af05c988feec1ef9d61661aea5073c",
+    "ded497091e1b437e476fb9afd8fa68e57c02435c6eeeb3657c9dd64def00806f"
+   ]
+  },
+  {
+   "id": "onedrive",
+   "group": "cloud",
+   "name": "OneDrive",
+   "what": "Облачный диск Microsoft в «Файлах»",
+   "about": [
+    "Файлы из OneDrive открываются прямо в «Файлах», как на обычном диске. Постоянной синхронизации в фоне нет, место на компьютере не занимается: файл скачивается, когда его открывают."
+   ],
+   "author": "Microsoft",
+   "license": "service",
+   "site": "https://onedrive.live.com/",
+   "start": [
+    "Нажмите «Подключить»: откроется браузер",
+    "Войдите в свой аккаунт и разрешите доступ приложению rclone: через него «Файлы» работают с облаком",
+    "Диск появится в «Файлах» слева, в разделе «Облако и Linux»"
+   ],
+   "source": {
+    "cloud": "onedrive"
+   },
+   "icon": "9f55ea927e4035fa63356b160f98bd0e8eecd206029bf2e48d3f035b4d5d86a4"
+  },
+  {
+   "id": "onlyoffice",
+   "group": "papers",
+   "name": "ONLYOFFICE",
+   "what": "Документы, таблицы, презентации и PDF",
+   "about": [
+    "Офисный пакет, который изначально работает с форматами Word, Excel и PowerPoint и хорошо сохраняет их вид.",
+    "Все документы открываются вкладками в одном окне. Можно заполнять и править PDF, ставить дополнения и работать вместе через облако."
+   ],
+   "author": "Ascensio System SIA",
+   "license": "AGPL-3.0",
+   "site": "https://www.onlyoffice.com/",
+   "start": [
+    "Документы сразу сохраняются в форматах Word и Excel"
+   ],
+   "source": {
+    "winget": "ONLYOFFICE.DesktopEditors"
+   },
+   "open": "ONLYOFFICE",
+   "icon": "1f680ee9562b0a441f0226a2e4614509689234cf232cb3421b0973890efdd967",
+   "shots": [
+    "9fc10610d2e7bcb27b6f979cc1a08572c8da661ee03898f737ecdd40ba39e489",
+    "73a93d4ab02ee78a1a983a9db3b3058e9043302377636df9ce78323c734b7d0c",
+    "2fa8bfa7559c3dbeadc5ab6e465d8e81207df799aa5a8505e72e1375f485fcf1",
+    "29a195960b640204688c85382a101d791a402e7e88fb4f44b503bc3f10733d31"
+   ]
+  },
+  {
+   "id": "pdfcraft",
+   "group": "art",
+   "name": "PdfCraft",
+   "what": "Работа с PDF в духе Acrobat",
+   "about": [
+    "Чтение, поиск и заметки, перестановка страниц, объединение и разделение файлов, формы и защита паролем.",
+    "Программа молодая и быстро меняется, часть возможностей ещё в работе."
+   ],
+   "author": "ArtCraft",
+   "license": "Apache-2.0",
+   "site": "https://github.com/storytold/pdfcraft",
+   "start": [
+    "Откройте PDF, инструменты лежат на панели слева"
+   ],
+   "source": {
+    "winget": "ArtCraft.PdfCraft"
+   },
+   "open": "PdfCraft",
+   "icon": "215e1a112ed6ff00e5cb9affbac79b41b2ac5be254428a5ff3bd1510e7f2f07d",
+   "shots": [
+    "241ad7ab655c8eb1392fa5446583b22c0dc4991d4ae4571ce5634c4a9d0d614f",
+    "b737042310908bf16b1686c6c43429c2e3fc61f112e3602bde9768c40ddc63bf",
+    "3336acd532fc76d3e33cc0c8cd3bcfbb358fb89fc4b4cf5ec565bba0f55319b5"
+   ]
+  },
+  {
+   "id": "qbittorrent",
+   "group": "media",
+   "name": "qBittorrent",
+   "what": "Загрузка торрентов без рекламы",
+   "about": [
+    "Торрент-клиент с открытым кодом и без рекламы. Есть поиск, очередь, ограничение скорости по расписанию и выбор отдельных файлов в раздаче.",
+    "Поддерживает magnet-ссылки, RSS и управление через браузер."
+   ],
+   "author": "The qBittorrent project",
+   "license": "GPL-3.0",
+   "site": "https://www.qbittorrent.org/",
+   "start": [
+    "Откройте файл .torrent или ссылку magnet",
+    "Папку для загрузок можно сменить в настройках"
+   ],
+   "source": {
+    "winget": "qBittorrent.qBittorrent"
+   },
+   "open": "qBittorrent",
+   "icon": "57e8d6ea355d20b5949eb7c978533e0b5bf9a4567eb0bc62e1aa2850c060bd9b",
+   "shots": [
+    "3848b019c567203ea7048b40ec06dab71e596873840621d4b550b6dcfe1b58fe",
+    "f540fa97b1d8df1ba043ae26b8f110b90ea214290cb2b6542ac304796b243263",
+    "53ab3213e6178bc84a579a54d6029b411b6bd5ce4882510b34a58f32ac468acb"
+   ]
+  },
+  {
+   "id": "steam",
+   "group": "games",
+   "name": "Steam",
+   "what": "Магазин и библиотека игр",
+   "about": [
+    "Крупнейший магазин игр для компьютера. Скачивает и обновляет игры, хранит сохранения в облаке, поддерживает геймпады.",
+    "Есть друзья, чат, мастерская с модификациями и запуск игр по домашней сети."
+   ],
+   "author": "Valve Corporation",
+   "license": "free",
+   "site": "https://store.steampowered.com/",
+   "start": [
+    "Войдите в аккаунт, игры появятся в библиотеке"
+   ],
+   "source": {
+    "winget": "Valve.Steam"
+   },
+   "open": "Steam",
+   "icon": "ccb43ca07395d951e4cec282217252a8024a5f7e4ad5347520c27424a82191e6",
+   "shots": [
+    "dc364c57b40d06f258620911584236162375c054d6e5050a0b59c5952de0768a",
+    "fd5c2507c137d654fc48f469dd80f6fd0ba88421ace81a15c37d02d4e2b07705",
+    "ba4de979b75177a0eac5ee9fc995fca8735d3d2f08e7420a9d617b0623cd5986"
+   ]
+  },
+  {
+   "id": "telegram",
+   "group": "talk",
+   "name": "Telegram",
+   "what": "Мессенджер с каналами и звонками",
+   "about": [
+    "Переписка, каналы, группы, звонки и отправка файлов до 2 ГБ. Сообщения синхронизируются со всеми устройствами.",
+    "Есть папки чатов, темы оформления, боты и несколько аккаунтов сразу."
+   ],
+   "author": "Telegram FZ-LLC",
+   "license": "GPL-3.0",
+   "site": "https://desktop.telegram.org/",
+   "start": [
+    "Откройте Telegram на телефоне: «Настройки», «Устройства», «Подключить устройство»",
+    "Наведите камеру на код на экране"
+   ],
+   "source": {
+    "winget": "Telegram.TelegramDesktop"
+   },
+   "open": "Telegram",
+   "icon": "e6bf2610b0f21dab53bbe3daca5ae0c1da057f26c3641cc9d7c852ae571202d2",
+   "shots": [
+    "eade3c8f3a8b2d9a500e6ddef341223f8e2a8a6fdc93cff33763c250ae8c135b",
+    "e7b52214069d4f7a29b9922950724bd87c57b5f83b12b7862a4cfb9c31bbad90",
+    "028fd415fa07e2048fb124a5ac41ebc5b9850062e91a583d914b312508e8e126",
+    "7f16fb8829301f6dfa5fbbc29ad10270c348e93a45294bb2f856fa7984e91ea5"
+   ]
+  },
+  {
+   "id": "tg-cloud",
+   "group": "cloud",
+   "name": "TG-Cloud",
+   "what": "Облачный диск внутри вашего Telegram",
+   "about": [
+    "Хранит файлы в закрытых каналах вашего Telegram и показывает их как обычные диски с папками.",
+    "Умеет искать, смотреть фото и видео без полного скачивания, шифровать файлы, копировать выбранные папки и делиться диском с другими."
+   ],
+   "author": "StrizhOS",
+   "license": "GPL-3.0",
+   "site": "https://github.com/strizh-os/tg-cloud",
+   "start": [
+    "Откройте TG-Cloud и войдите в свой Telegram",
+    "Создайте диск: это закрытый канал, который видите только вы",
+    "Чтобы диски были видны в «Файлах», включите в настройках TG-Cloud «Показывать диск в RustyFiles»",
+    "Не храните там единственную копию важного: Telegram может закрыть аккаунт"
+   ],
+   "source": {
+    "release": "https://github.com/strizh-os/tg-cloud/releases/download/v1.9.3/TG-Cloud-1.9.3.msi",
+    "size": 215667410,
+    "sha256": "cf2bdd4c07b178e7ca660c2636c6e3865a63815e63c24b36303eb5b7b6e89bc1"
+   },
+   "open": "TG-Cloud",
+   "after": "clouds",
+   "version": "1.9.3",
+   "icon": "64ee0dc82f8e95eee0b0bf8613172412c42969eccd85dc9cc8743f033083cfff"
+  },
+  {
+   "id": "thunderbird",
+   "group": "talk",
+   "name": "Thunderbird",
+   "what": "Почта, календарь и контакты",
+   "about": [
+    "Почтовая программа, которая собирает все ящики в одном окне. Работает с Gmail, Outlook, Mail.ru и любой почтой по IMAP.",
+    "Есть календарь, адресная книга, поиск, фильтры и шифрование писем."
+   ],
+   "author": "Mozilla",
+   "license": "MPL-2.0",
+   "site": "https://www.thunderbird.net/",
+   "start": [
+    "Введите адрес и пароль, остальное он найдёт сам",
+    "Для Gmail вход откроется в окне браузера"
+   ],
+   "source": {
+    "winget": "Mozilla.Thunderbird"
+   },
+   "open": "Thunderbird",
+   "icon": "880fbddbfc1a845dd03b45a5edf7649a06d3fd03421d9b3d24ca10080f39501a",
+   "shots": [
+    "faa1836774d893885d46d5de796807742630b7fc274981de62bf1bfaf4a79d46",
+    "da06e14de8f3da6ee3b4e295523d7d14c7ca06051b7e6c8dd18e24c8bfd051d7"
+   ]
+  },
+  {
+   "id": "vlc",
+   "group": "media",
+   "name": "VLC",
+   "what": "Проигрыватель для любого видео и музыки",
+   "about": [
+    "Проигрывает почти все форматы видео и звука без дополнительных кодеков, а также диски, потоки из сети и недокачанные файлы.",
+    "Есть субтитры, эквалайзер, изменение скорости и преобразование форматов."
+   ],
+   "author": "VideoLAN",
+   "license": "GPL-2.0",
+   "site": "https://www.videolan.org/vlc/",
+   "start": [
+    "Правая кнопка по видео, «Открыть с помощью», VLC"
+   ],
+   "source": {
+    "winget": "VideoLAN.VLC"
+   },
+   "open": "VLC media player",
+   "icon": "9dd09ca7076b0a368b5abf975bea39a89fd80b85a2f8089d9be63313d329cd09",
+   "shots": [
+    "f4da328a6110c96ee696a44449e1e69e817d3f66f1bef04a039a457217d6775f",
+    "581cbcd2e431005d18984af20d69672154f43c2b5f25654de50be521e9b03538",
+    "e2b77b4c0d5bc387e5d8d497c8d33112cda12a71fad8bbd28cf915d66dcd160c"
+   ]
+  },
+  {
+   "id": "webdav",
+   "group": "cloud",
+   "name": "Свой сервер",
+   "what": "Свой сервер в «Файлах»",
+   "about": [
+    "Подключает Nextcloud, ownCloud, домашнее хранилище или любой другой сервер с WebDAV. Он появляется в «Файлах» как ещё один диск."
+   ],
+   "author": "Открытый стандарт",
+   "license": "service",
+   "site": "https://nextcloud.com/",
+   "start": [
+    "Узнайте адрес WebDAV: в Nextcloud он в настройках «Файлов» внизу слева",
+    "Впишите адрес, имя и пароль. Лучше отдельный пароль приложения",
+    "Диск появится в «Файлах» слева, в разделе «Облако и Linux»"
+   ],
+   "source": {
+    "webdav": true
+   },
+   "icon": "eea6494dc24e1a9a3a8b3ce268eca105e6507ac91d9a94127e0fbe980b944169"
+  },
+  {
+   "id": "zoom",
+   "group": "talk",
+   "name": "Zoom",
+   "what": "Видеовстречи и звонки",
+   "about": [
+    "Видеовстречи по ссылке, показ экрана, чат и запись. К встрече можно присоединиться без аккаунта.",
+    "Есть виртуальный фон, реакции, залы для групп и доска для заметок."
+   ],
+   "author": "Zoom Communications, Inc.",
+   "license": "free",
+   "site": "https://zoom.us/",
+   "start": [
+    "Чтобы войти на встречу, аккаунт не нужен: хватит ссылки"
+   ],
+   "source": {
+    "winget": "Zoom.Zoom"
+   },
+   "open": "Zoom Workplace",
+   "icon": "e018242335d6bc76ac70932e97442ff4c62d9e99f08f9c000e9ab855454e10c3",
+   "shots": [
+    "bbec6055fb6b1eb7723c22060224c0f8012a9e0bc02b979172b2750fa0b44032",
+    "364d3d0418fc023546ca17af2d19b364d0a6c39a3242c3a87b9d35f343de5eb2",
+    "4bbb6897905534eae43f77394a475b13c83612a28afb4a0b1425ba45d07add9d"
+   ]
+  }
+ ]
+}

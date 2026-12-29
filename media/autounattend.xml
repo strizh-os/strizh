@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Lies in the root of the stick. The person still chooses the edition and the disk; nothing is erased without asking. -->
+<unattend xmlns="urn:schemas-microsoft-com:unattend" xmlns:wcm="http://schemas.microsoft.com/WMIConfig/2002/State">
+  <settings pass="windowsPE">
+    <component name="Microsoft-Windows-International-Core-WinPE" processorArchitecture="amd64" publicKeyToken="31bf3856ad364e35" language="neutral" versionScope="nonSxS">
+      <SetupUILanguage><UILanguage>ru-RU</UILanguage></SetupUILanguage>
+      <InputLocale>0419:00000419;0409:00000409</InputLocale><SystemLocale>ru-RU</SystemLocale><UILanguage>ru-RU</UILanguage><UserLocale>ru-RU</UserLocale>
+    </component>
+    <component name="Microsoft-Windows-Setup" processorArchitecture="amd64" publicKeyToken="31bf3856ad364e35" language="neutral" versionScope="nonSxS">
+      <!-- Copies sources\$OEM$ to the new system. Without this Setup ignores the folder and says nothing. -->
+      <UseConfigurationSet>true</UseConfigurationSet>
+      <!--LAB-DISK-->
+      <UserData><AcceptEula>true</AcceptEula><!--KEY--><ProductKey><Key></Key><WillShowUI>OnError</WillShowUI></ProductKey><!--/KEY--></UserData>
+      <!-- Old PCs have no TPM 2.0 and an older processor. -->
+      <RunSynchronous>
+        <RunSynchronousCommand wcm:action="add"><Order>1</Order><Path>reg add HKLM\SYSTEM\Setup\LabConfig /v BypassTPMCheck /t REG_DWORD /d 1 /f</Path></RunSynchronousCommand>
+        <RunSynchronousCommand wcm:action="add"><Order>2</Order><Path>reg add HKLM\SYSTEM\Setup\LabConfig /v BypassSecureBootCheck /t REG_DWORD /d 1 /f</Path></RunSynchronousCommand>
+        <RunSynchronousCommand wcm:action="add"><Order>3</Order><Path>reg add HKLM\SYSTEM\Setup\LabConfig /v BypassCPUCheck /t REG_DWORD /d 1 /f</Path></RunSynchronousCommand>
+        <RunSynchronousCommand wcm:action="add"><Order>4</Order><Path>reg add HKLM\SYSTEM\Setup\LabConfig /v BypassRAMCheck /t REG_DWORD /d 1 /f</Path></RunSynchronousCommand>
+      </RunSynchronous>
+    </component>
+  </settings>
+  <settings pass="specialize">
+    <component name="Microsoft-Windows-Deployment" processorArchitecture="amd64" publicKeyToken="31bf3856ad364e35" language="neutral" versionScope="nonSxS">
+      <RunSynchronous>
+        <RunSynchronousCommand wcm:action="add"><Order>1</Order><Path>powershell.exe -NoProfile -WindowStyle Hidden -ExecutionPolicy Bypass -File C:\Windows\Setup\light\machine.ps1</Path></RunSynchronousCommand>
+      </RunSynchronous>
+    </component>
+  </settings>
+  <settings pass="oobeSystem">
+    <!-- Country, language and keyboard, so that the first start does not ask. -->
+    <component name="Microsoft-Windows-International-Core" processorArchitecture="amd64" publicKeyToken="31bf3856ad364e35" language="neutral" versionScope="nonSxS">
+      <InputLocale>0419:00000419;0409:00000409</InputLocale><SystemLocale>ru-RU</SystemLocale><UILanguage>ru-RU</UILanguage><UserLocale>ru-RU</UserLocale>
+    </component>
+    <component name="Microsoft-Windows-Shell-Setup" processorArchitecture="amd64" publicKeyToken="31bf3856ad364e35" language="neutral" versionScope="nonSxS">
+      <!-- An account of this computer. With the internet on, Windows would let nobody in without a Microsoft account; it can be added later in the settings. -->
+      <OOBE><HideOnlineAccountScreens>true</HideOnlineAccountScreens><HideEULAPage>true</HideEULAPage><ProtectYourPC>3</ProtectYourPC><!--LAB-OOBE--></OOBE>
+      <!-- Our picture from the first second: user.ps1 comes to it a minute or two later. -->
+      <Themes><ThemeName>Strizh</ThemeName><DesktopBackground>C:\Program Files\Strizh\desktop.jpg</DesktopBackground><WindowColor>0xC4F07F5E</WindowColor><UWPAppsUseLightTheme>false</UWPAppsUseLightTheme><SystemUsesLightTheme>false</SystemUsesLightTheme></Themes>
+      <!--LAB-USER-->
+    </component>
+  </settings>
+</unattend>

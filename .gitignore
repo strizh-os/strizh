@@ -1,0 +1,8 @@
+.omc/
+.claude/
+password.txt
+*.iso
+*.vhdx
+ask-app/target/
+/*.json
+/*.json.sig

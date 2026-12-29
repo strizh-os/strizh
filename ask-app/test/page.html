@@ -1,0 +1,10 @@
+<!doctype html><meta charset="utf-8"><title>Google</title><body><header><form><textarea name="q">QUERY</textarea></form></header>
+<div role="navigation"><a>Режим ИИ</a><a>Все</a></div>
+<div id="box"></div>
+<div id="search"><div id="rso"><h3>Париж — Википедия</h3><div>Париж — столица и крупнейший город Франции, расположенный на севере страны.</div></div></div>
+<script>
+const chip=t=>`<span style="display:inline-flex"><svg width="9" height="9"></svg><span>${t}</span></span>`;
+const steps=[`<div>Создание обзора…</div>`,`<div>Столица Франции — <a href="#">Париж</a> (фр. <em>Paris</em>).${chip('Википедия +1')}</div>`,
+`<div>Столица Франции — <a href="#">Париж</a> (фр. <em>Paris</em>).${chip('Википедия +1')}</div><div>Коротко о городе:</div><ul><li><b>Расположение:</b> север Франции, на реке Сене.</li><li><b>Места:</b> <span role="button" tabindex="0">Лувр</span>, <span><span role="button" tabindex="0">Монмартр</span></span>.</li><li><b>Музеи:</b> <span role="button" style="display:inline-block"><img width="9" height="9">Орсе</span>, <span role="button" style="display:inline-block"><img width="9" height="9">Помпиду</span>.</li><li><b>Устройство:</b> 20 округов, площадь 105,4 км².</li></ul><div>Подробнее можно посмотреть в статье <a href="#">Париж — Википедия</a>.${chip('Википедия')}</div><div>Рассказать о <button><svg width="9" height="9"></svg><span>погоде</span></button>, или <button><svg width="9" height="9"></svg><span>маршрутах</span></button>?</div><div>Нужно ли что-то уточнить по <b>Парижу</b>?</div><div style="display:none">Скрытый текст, который никто не видит</div><div><button>Ещё 1</button></div><ul><li><a href="https://ru.wikipedia.org/x">Википедия</a></li><li><img width="9" height="9"><div>Сайт о Париже</div></li></ul>`];
+steps.forEach((h,i)=>setTimeout(()=>box.innerHTML=`<div><div><svg width="9" height="9"></svg><span>Обзор от ИИ</span></div><div>${h}</div></div>`,300+i*700));
+</script>

@@ -1,0 +1,18 @@
+# Smooth as part of the system: a calm bar without the AI limits and meters.
+[general]
+language = "ru"
+welcomed = true
+updates = false
+
+[look]
+theme = "dark"
+accent = "#ff9270"
+
+[bar]
+order = ["status", "pill", "apps"]
+labels = false
+
+[ai]
+t3 = false
+claude = false
+codex = false

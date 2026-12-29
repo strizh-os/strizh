@@ -1,0 +1,102 @@
+// The look all our windows share: colours, and the few things that can be pressed. Everything works from the keyboard too.
+export global Look {
+    out property <color> bg: #141416; out property <color> side: #0b0b0c; out property <color> soft: #1d1d21; out property <color> line: #ffffff17;
+    out property <color> text: #ececf1; out property <color> dim: #a2a2ae; out property <color> accent: #ff9270; out property <color> good: #8fd6a0; out property <color> bad: #ff9a9a;
+    out property <string> glyphs: "Segoe Fluent Icons";
+    in property <bool> moves: true;
+}
+export component Glyph inherits Text { font-family: Look.glyphs; font-size: 16px; color: Look.dim; horizontal-alignment: center; vertical-alignment: center; }
+
+// Something to press. The ring is only for those who came here with the Tab key.
+export component Press inherits FocusScope {
+    in property <string> label; in property <length> radius: 8px; in property <length> ring: 2px;
+    out property <bool> hover: t.has-hover; out property <bool> down: t.pressed;
+    callback clicked(); private property <bool> tabbed;
+    focus-on-click: false;
+    accessible-role: button; accessible-label: root.label; accessible-action-default => { root.clicked(); }
+    focus-gained(why) => { tabbed = why == FocusReason.tab-navigation; } focus-lost(why) => { tabbed = false; }
+    key-pressed(e) => { if (e.text == Key.Return || e.text == " ") { root.clicked(); return accept; } reject }
+    t := TouchArea { enabled: root.enabled; mouse-cursor: pointer; clicked => { root.clicked(); } }
+    @children
+    if root.tabbed && root.has-focus: Rectangle { x: -root.ring; y: -root.ring; width: parent.width + 2 * root.ring; height: parent.height + 2 * root.ring; border-width: 2px; border-color: Look.accent; border-radius: root.radius + root.ring; }
+}
+export component Button inherits Press {
+    in property <string> text; in property <bool> main; in property <length> high: 38px; in property <length> edge: 22px;
+    label: root.text; height: root.high; opacity: root.enabled ? 1 : 0.45; min-width: l.preferred-width; preferred-width: l.preferred-width; horizontal-stretch: 0;
+    Rectangle { border-radius: 8px; background: root.main ? (root.hover ? Look.accent.brighter(0.12) : Look.accent) : (root.hover ? #ffffff26 : #ffffff14);
+        l := HorizontalLayout { padding-left: root.edge; padding-right: root.edge; Text { text: root.text; font-size: 15px; font-weight: 600; color: root.main ? #1a0d08 : Look.text; vertical-alignment: center; } } }
+}
+export component Link inherits Press {
+    in property <string> text; in property <length> size: 14px;
+    label: root.text; radius: 3px; height: t.preferred-height; width: t.preferred-width; horizontal-stretch: 0;
+    t := Text { text: root.text; font-size: root.size; color: root.hover ? Look.accent.brighter(0.2) : Look.accent; }
+}
+export component Load inherits Rectangle {
+    in property <int> part;
+    height: 3px; background: #ffffff1c; clip: true; border-radius: 1.5px;
+    accessible-role: progress-indicator; accessible-value: root.part;
+    if root.part >= 0: Rectangle { x: 0; width: parent.width * clamp(root.part, 0, 100) / 100; background: Look.accent; }
+    if root.part == -1 && Look.moves: Rectangle { width: parent.width * 0.3; x: -self.width + (parent.width + self.width) * mod(animation-tick(), 1400ms) / 1400ms; background: Look.accent; }
+    if root.part == -1 && !Look.moves: Rectangle { x: 0; width: 100%; background: Look.accent; opacity: 0.4; }
+}
+export component Side inherits Press {
+    in property <string> name; in property <string> icon; in property <bool> on; in property <bool> small;
+    label: root.name; height: 38px;
+    Rectangle { border-radius: 8px; background: root.on ? #ffffff14 : root.hover ? #ffffff0d : transparent;
+        HorizontalLayout { padding-left: 12px; padding-right: 8px; spacing: 12px;
+            Glyph { text: root.icon; color: root.on ? Look.text : Look.dim; width: 16px; }
+            if !root.small: Text { text: root.name; font-size: 15px; color: root.on ? Look.text : Look.dim; vertical-alignment: center; overflow: elide; horizontal-stretch: 1; } } }
+}
+export component Field inherits Rectangle {
+    in-out property <string> text <=> i.text; in property <string> hint; in property <bool> secret; callback entered();
+    height: 38px; border-radius: 5px; border-width: 1px; border-color: Look.line; background: i.has-focus ? #0f0f11 : #ffffff0f; clip: true;
+    public function enter() { i.focus(); }
+    if i.text == "": Text { x: 12px; width: parent.width - 24px; height: 100%; text: root.hint; font-size: 14px; color: Look.dim; vertical-alignment: center; overflow: elide; }
+    i := TextInput { x: 12px; width: parent.width - 24px; height: 100%; font-size: 14px; color: Look.text; selection-background-color: Look.accent; selection-foreground-color: #1a0d08; single-line: true; vertical-alignment: center; input-type: root.secret ? InputType.password : InputType.text; accessible-label: root.hint; accepted => { root.entered(); } }
+    Rectangle { y: parent.height - self.height - 1px; height: i.has-focus ? 2px : 1px; background: i.has-focus ? Look.accent : #ffffff8a; }
+}
+export component Search inherits Rectangle {
+    in-out property <string> text <=> i.text; in property <string> hint; callback edited(string);
+    out property <bool> has-focus: i.has-focus;
+    height: 36px; border-radius: 5px; border-width: 1px; border-color: Look.line; background: i.has-focus ? #0f0f11 : t.has-hover ? #ffffff15 : #ffffff0f; clip: true;
+    public function enter() { i.focus(); i.select-all(); }
+    t := TouchArea { mouse-cursor: MouseCursor.text; clicked => { i.focus(); } }
+    Glyph { x: 12px; width: 16px; height: 100%; text: "\u{E721}"; font-size: 14px; }
+    if i.text == "": Text { x: 38px; height: 100%; text: root.hint; font-size: 14px; color: Look.dim; vertical-alignment: center; }
+    i := TextInput { x: 38px; width: parent.width - 76px; height: 100%; font-size: 14px; color: Look.text; selection-background-color: Look.accent; selection-foreground-color: #1a0d08; single-line: true; vertical-alignment: center; accessible-label: root.hint; edited => { root.edited(self.text); } }
+    if i.text != "": Press { x: parent.width - 34px; y: 4px; width: 28px; height: 27px; radius: 4px; ring: 0px; label: "Очистить"; clicked => { i.text = ""; root.edited(""); i.focus(); }
+        Rectangle { border-radius: 4px; background: parent.hover ? #ffffff14 : transparent; } Glyph { text: "\u{E894}"; font-size: 11px; width: 100%; height: 100%; } }
+    Rectangle { y: parent.height - self.height - 1px; height: i.has-focus ? 2px : 1px; background: i.has-focus ? Look.accent : #ffffff8a; }
+}
+// Scrolls by the wheel, the keys and a thin bar at the edge, which grows under the pointer.
+export component Scroll inherits Rectangle {
+    in-out property <length> at <=> f.content-y; in property <length> edge; in property <length> gap: 26px;
+    property <length> over: max(0px, l.preferred-height - self.height);
+    public function by(d: length) { f.content-y = clamp(f.content-y + d, -root.over, 0px); }
+    public function page(up: bool) { root.by(up ? root.height * 0.9 : -root.height * 0.9); }
+    public function to-end(up: bool) { f.content-y = up ? 0px : -root.over; }
+    f := Flickable { interactive: false; content-width: self.width; content-height: max(self.height, l.preferred-height);
+        l := VerticalLayout { width: f.width; padding-left: root.edge; padding-right: root.edge; padding-bottom: 20px; spacing: root.gap; alignment: start; @children } }
+    if root.over > 1px: bar := Rectangle { x: parent.width - 14px; width: 14px;
+        property <length> part: max(32px, self.height * root.height / l.preferred-height); property <length> from;
+        t := TouchArea {
+            moved => { if (self.pressed) { f.content-y = clamp(bar.from - (self.mouse-y - self.pressed-y) * root.over / (bar.height - bar.part), -root.over, 0px); } }
+            pointer-event(e) => { if (e.kind == PointerEventKind.down) {
+                if (self.mouse-y < k.y || self.mouse-y > k.y + k.height) { f.content-y = -clamp((self.mouse-y - bar.part / 2) / (bar.height - bar.part), 0, 1) * root.over; }
+                bar.from = f.content-y; } } }
+        k := Rectangle { x: parent.width - self.width - 3px; width: t.has-hover || t.pressed ? 6px : 2px; height: bar.part; y: root.over <= 0px ? 0px : -f.content-y / root.over * (bar.height - bar.part); border-radius: self.width / 2; background: t.has-hover || t.pressed ? #ffffff80 : #ffffff4d; } }
+}
+
+export component Switch inherits Press {
+    in property <bool> on; in property <bool> busy;
+    width: 42px; height: 22px; radius: 11px; enabled: !root.busy && !root.off; in property <bool> off;
+    accessible-role: switch; accessible-checkable: true; accessible-checked: root.on; accessible-enabled: root.enabled; opacity: root.off ? 0.3 : root.busy ? 0.55 : 1;
+    Rectangle { border-radius: 11px; border-width: root.on ? 0px : 1px; border-color: #ffffff70; background: root.on ? Look.accent : transparent;
+        Rectangle { width: 12px; height: 12px; y: 5px; x: root.on ? 25px : 5px; border-radius: 6px; background: root.on ? #111111 : #d5d5dc; animate x { duration: Look.moves ? 150ms : 0ms; easing: ease-out; } } }
+}
+export component Chip inherits Press {
+    in property <string> text; in property <bool> on;
+    label: root.text; radius: 18px; height: 36px; width: c.preferred-width; accessible-role: checkbox; accessible-checkable: true; accessible-checked: root.on;
+    Rectangle { border-radius: 18px; border-width: root.on ? 0px : 1px; border-color: Look.line; background: root.on ? Look.accent : root.hover ? #ffffff24 : Look.soft;
+        c := HorizontalLayout { padding-left: 15px; padding-right: 15px; Text { text: root.text; font-weight: root.on ? 600 : 400; color: root.on ? #111111 : Look.text; vertical-alignment: center; } } }
+}

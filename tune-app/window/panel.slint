@@ -1,0 +1,76 @@
+import { Look, Load, Glyph, Press, Button, Side, Search, Scroll, Switch, Chip } from "look.slint";
+export struct TabRow { name: string, icon: string, on: bool }
+export struct ItemRow { text: string, act: string, on: bool }
+/// kind: 0 title, 1 lead, 2 head, 3 text, 4 bad news, 5 bullet, 6 step, 7 a line of two, 8 tip, 9 row, 10 buttons, 11 chips. side: 0 nothing, 1 switch, 2 button.
+export struct BlockRow { kind: int, text: string, rich: styled-text, number: int, small: string, word: string, good: bool, side: int, act: string, label: string, on: bool, busy: bool, off: bool, items: [ItemRow] }
+
+component Rich inherits StyledText { default-color: Look.text; default-font-size: 15px; }
+component Block inherits VerticalLayout {
+    in property <BlockRow> b; callback act(string);
+    if b.kind == 0: Text { text: b.text; font-size: 25px; font-weight: 600; color: Look.text; wrap: word-wrap; }
+    if b.kind == 1: Text { text: b.text; color: Look.dim; wrap: word-wrap; }
+    if b.kind == 2: Text { text: b.text; font-size: 15px; font-weight: 600; color: Look.text; wrap: word-wrap; }
+    if b.kind == 3: Rich { text: b.rich; }
+    if b.kind == 4: Text { text: b.text; font-size: 14px; color: #ffcf7a; wrap: word-wrap; }
+    if b.kind == 5 || b.kind == 6: HorizontalLayout { spacing: 10px; padding-left: 6px; Text { text: b.kind == 5 ? "•" : b.number + "."; color: Look.dim; vertical-alignment: top; } Rich { text: b.rich; horizontal-stretch: 1; } }
+    if b.kind == 7: VerticalLayout { spacing: 7px; HorizontalLayout { spacing: 18px; Text { width: 200px; text: b.text; font-weight: 600; color: Look.text; wrap: word-wrap; } Text { horizontal-stretch: 1; text: b.small; color: Look.dim; wrap: word-wrap; } } Rectangle { height: 1px; background: Look.line; } }
+    if b.kind == 8: Rectangle { border-radius: 12px; border-width: 1px; border-color: #ffcf7a33; background: #3a2d16; HorizontalLayout { padding: 11px; padding-left: 16px; padding-right: 16px; Text { text: b.text; font-size: 14px; color: #ffdca0; wrap: word-wrap; } } }
+    if b.kind == 9: Rectangle { border-radius: 12px; border-width: 1px; border-color: Look.line; background: Look.soft;
+        HorizontalLayout { padding: 13px; padding-left: 16px; padding-right: 16px; spacing: 18px;
+            VerticalLayout { horizontal-stretch: 1; alignment: center; spacing: 1px;
+                if b.text != "": Text { text: b.text; font-weight: 600; color: Look.text; wrap: word-wrap; }
+                if b.word != "": Text { text: b.word; font-weight: 600; color: b.good ? Look.good : #ffcf7a; }
+                if b.small != "": Text { text: b.small; font-size: 13px; color: Look.dim; wrap: word-wrap; } }
+            if b.side == 1: VerticalLayout { alignment: center; Switch { label: b.text; on: b.on; busy: b.busy; off: b.off; clicked => { root.act(b.act); } } }
+            if b.side == 2: VerticalLayout { alignment: center; Button { text: b.label; label: b.label + ": " + b.text; main: b.on; enabled: !b.off; high: 36px; edge: 16px; clicked => { root.act(b.act); } } } } }
+    if b.kind == 10: HorizontalLayout { alignment: start; spacing: 8px; for i in b.items: Button { text: i.text; main: i.on; high: 36px; edge: 16px; clicked => { root.act(i.act); } } }
+    if b.kind == 11: FlexboxLayout { spacing: 8px; for i in b.items: Chip { text: i.text; on: i.on; clicked => { root.act(i.act); } } }
+}
+
+export component Panel inherits Window {
+    in property <[TabRow]> tabs; in property <[BlockRow]> blocks; in property <bool> can-back; in property <string> next; in property <bool> guide;
+    in-out property <string> find <=> seek.text; in-out property <length> at <=> scroll.at;
+    callback go(int); callback act(string); callback search(string);
+    title: guide ? "Справка" : "Настройки"; preferred-width: guide ? 900px : 820px; preferred-height: guide ? 660px : 600px; min-width: 560px; min-height: 420px; background: Look.bg; default-font-family: "Segoe UI Variable Text"; default-font-size: 15px;
+    property <bool> narrow: self.width < 680px; property <length> edge: narrow ? 20px : 30px;
+    property <length> room: self.width - (narrow ? 56px : 210px) - 2 * edge;
+    forward-focus: keys;
+    keys := FocusScope { focus-on-click: true; focus-on-tab-navigation: false;
+        capture-key-pressed(e) => { if (root.guide && e.modifiers.control && (e.text == "f" || e.text == "F" || e.text == "а" || e.text == "А")) { seek.enter(); return accept; } reject }
+        key-pressed(e) => {
+            if (e.text == Key.PageDown || (e.text == " " && !e.modifiers.shift)) { scroll.page(false); return accept; }
+            if (e.text == Key.PageUp || e.text == " ") { scroll.page(true); return accept; }
+            if (e.text == Key.DownArrow) { scroll.by(-60px); return accept; }
+            if (e.text == Key.UpArrow) { scroll.by(60px); return accept; }
+            if (e.text == Key.Home) { scroll.to-end(true); return accept; }
+            if (e.text == Key.End) { scroll.to-end(false); return accept; }
+            reject }
+        // Its own place, so that the window does not take its size from what is inside.
+        HorizontalLayout { x: 0; y: 0; width: 100%; height: 100%;
+            Rectangle { width: root.narrow ? 56px : 210px; background: Look.side;
+                VerticalLayout { padding: 10px; padding-top: 14px; spacing: 2px; alignment: start; for t[i] in tabs: Side { name: t.name; icon: t.icon; on: t.on; small: root.narrow; clicked => { root.go(i); } } }
+                Rectangle { x: parent.width - 1px; width: 1px; background: Look.line; } }
+            VerticalLayout {
+                Rectangle { height: root.guide ? 62px : 0px; clip: true; seek := Search { visible: root.guide; width: min(480px, parent.width - 2 * root.edge); hint: "Поиск по справке"; edited(t) => { root.search(t); } } }
+                scroll := Scroll { vertical-stretch: 1; edge: root.edge; gap: 0px;
+                    if !root.guide: Rectangle { height: 26px; }
+                    // The help is for reading, so its lines are not longer than the eye likes.
+                    for b[i] in blocks: HorizontalLayout { alignment: start; padding-top: i == 0 ? 0px : b.kind == 0 ? 36px : b.kind == 2 ? 20px : b.kind == 1 ? 6px : b.kind == 10 ? 14px : b.kind == 7 ? 7px : 8px; padding-bottom: b.kind == 1 ? 12px : 0px;
+                        Block { b: b; width: min(root.guide ? 560px : 2000px, root.room); act(a) => { root.act(a); } } } }
+                if root.next != "": Rectangle { height: 62px; Rectangle { y: 0; height: 1px; background: Look.line; }
+                    HorizontalLayout { padding: 12px; padding-left: root.edge; padding-right: root.edge; spacing: 10px;
+                        Text { horizontal-stretch: 1; text: "Потом всё это есть в меню: «Настройки»"; font-size: 13px; color: Look.dim; vertical-alignment: center; overflow: elide; }
+                        if root.can-back: Button { text: "Назад"; edge: 16px; clicked => { root.act("back"); } }
+                        Button { text: root.next; main: true; edge: 16px; clicked => { root.act("next"); } } } } } } }
+}
+
+// While the first sign-in puts programs and the look in place.
+export component Ready inherits Window {
+    in property <string> what: "Начинаю"; in property <int> part;
+    title: "Стриж"; background: Look.bg; default-font-family: "Segoe UI Variable Text"; always-on-top: true; no-frame: true;
+    TouchArea { mouse-cursor: none; }
+    VerticalLayout { alignment: center; spacing: 26px;
+        Text { text: "Готовлю Стриж к работе"; font-size: 26px; font-weight: 600; color: Look.text; horizontal-alignment: center; }
+        HorizontalLayout { alignment: center; Load { width: 320px; part: root.part; } }
+        Text { text: root.what + ". Не выключайте компьютер, это займёт несколько минут"; font-size: 15px; color: Look.dim; horizontal-alignment: center; } }
+}
